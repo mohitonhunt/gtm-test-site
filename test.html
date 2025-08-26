@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTM Test Store</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0073e6;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .product-info h2 {
+      font-size: 1.2em;
+      margin: 15px 0 5px;
+    }
+
+    .product-info p {
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .price {
+      font-size: 1.1em;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: auto;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #218838;
+    }
+
+    footer {
+      text-align: center;
+      color: #888;
+      padding: 20px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My GTM Test Store</h1>
+  </header>
+
+  <main>
+    <section class="product-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Product+1" alt="Product 1" />
+        <div class="product-info">
+          <h2>Test Product A</h2>
+          <p>Great for testing analytics.</p>
+          <div class="price">$19.99</div>
+        </div>
+        <button class="btn add-to-cart" 
+                data-name="Test Product A" 
+                data-price="19.99">
+          Add to Cart
+        </button>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Product+2" alt="Product 2" />
+        <div class="product-info">
+          <h2>Test Product B</h2>
+          <p>Use this for GTM click event testing.</p>
+          <div class="price">$29.99</div>
+        </div>
+        <button class="btn add-to-cart" 
+                data-name="Test Product B" 
+                data-price="29.99">
+          Add to Cart
+        </button>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <img src="https://via.placeholder.com/300x200?text=Product+3" alt="Product 3" />
+        <div class="product-info">
+          <h2>Test Product C</h2>
+          <p>Perfect for enhanced ecommerce demos.</p>
+          <div class="price">$39.99</div>
+        </div>
+        <button class="btn add-to-cart" 
+                data-name="Test Product C" 
+                data-price="39.99">
+          Add to Cart
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 GTM Test Store. All rights reserved.
+  </footer>
+
+  <script>
+    // Handle Add to Cart button clicks
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', function () {
+        const productName = this.getAttribute('data-name');
+        const productPrice = parseFloat(this.getAttribute('data-price'));
+
+        alert(`${productName} added to cart!`);
+
+        // Simulated dataLayer push for GTM
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'add_to_cart',
+          product_name: productName,
+          price: productPrice
+        });
+
+        console.log(`Pushed to dataLayer: ${productName} - $${productPrice}`);
+      });
+    });
+  </script>
+</body>
+</html>
